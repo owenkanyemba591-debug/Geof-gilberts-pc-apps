@@ -1,0 +1,41 @@
+{
+  "name": "geof-gilberts-analytical-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private Windows analytics companion for Geof Gilberts PC Apps",
+  "author": "Geof Gilberts",
+  "main": "main.cjs",
+  "devDependencies": {
+    "electron": "39.8.10"
+  },
+  "build": {
+    "appId": "com.geofgilberts.analyticalboard",
+    "productName": "Geof Gilberts Analytical Board",
+    "electronVersion": "39.8.10",
+    "compression": "normal",
+    "asar": true,
+    "artifactName": "Geof-Gilberts-Analytical-Board-Setup-${version}.${ext}",
+    "directories": {
+      "output": "../release-analytics-ready"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "setup.html",
+      "setup.js",
+      "board.html",
+      "board.css",
+      "board.js"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

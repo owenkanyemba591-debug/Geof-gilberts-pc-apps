@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+chroma_data/
+uploads/
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/.vercel/
+frontend/dist-desktop/
+frontend/release-analytics/
+frontend/release-analytics-ready/
+software_storage/

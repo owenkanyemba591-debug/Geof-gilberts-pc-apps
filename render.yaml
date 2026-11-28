@@ -1,0 +1,61 @@
+services:
+  - type: web
+    name: geof-gilberts-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: PYTHONPATH=src uvicorn agrimind.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: Geof Gilberts PC Apps
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: OWNER_USERNAME
+        sync: false
+      - key: OWNER_PASSWORD_HASH
+        sync: false
+      - key: SOFTWARE_STORAGE_DIR
+        value: /tmp/software_storage
+      - key: SOFTWARE_MAX_FILE_SIZE
+        value: "2147483648"
+      - key: SOFTWARE_STORAGE_BACKEND
+        value: r2
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET_NAME
+        sync: false
+      - key: R2_STORAGE_LIMIT_BYTES
+        value: "8589934592"
+
+  - type: web
+    name: geof-gilberts-site
+    runtime: node
+    rootDir: frontend
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start -- --hostname 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: /api
+      - key: API_SERVER_URL
+        fromService:
+          type: web
+          name: geof-gilberts-api
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NEXT_PUBLIC_SITE_URL
+        fromService:
+          type: web
+          name: geof-gilberts-site
+          envVarKey: RENDER_EXTERNAL_URL

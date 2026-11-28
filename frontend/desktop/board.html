@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'" />
+    <title>Geof Gilberts Analytical Board</title>
+    <link rel="stylesheet" href="board.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-lockup"><span class="brand-mark">G</span><span class="brand-name">Geof Gilberts<small>ANALYTICAL BOARD</small></span></div>
+        <nav class="side-nav" aria-label="Analytics sections">
+          <a class="active" href="#overview"><span>▦</span>Overview</a>
+          <a href="#visitors"><span>◉</span>Visitors</a>
+          <a href="#downloads"><span>⇩</span>Downloads</a>
+          <a href="#applications"><span>▣</span>Applications</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="connection-card"><span class="connection-dot"></span><div><strong>Website connection</strong><small id="connected-site">Checking…</small></div></div>
+          <button class="side-action" id="change-site" type="button"><span>⚙</span> Change website</button>
+          <p class="sidebar-caption">Private owner workspace</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">GEOF GILBERTS <span>/</span> ANALYTICS</div>
+          <div class="topbar-actions"><span class="live-state"><i></i><span id="connection-state">Awaiting sign-in</span></span><button id="refresh-button" class="icon-button" type="button" title="Refresh analytics" aria-label="Refresh analytics">↻</button><button id="sign-out" class="sign-out-button" type="button" hidden>Sign out</button></div>
+        </header>
+
+        <section id="login-panel" class="login-wrap">
+          <div class="login-card">
+            <div class="login-icon">G</div>
+            <p class="eyebrow">OWNER ACCESS ONLY</p>
+            <h1>Your website, at a glance.</h1>
+            <p class="login-copy">Sign in with the owner account configured for your Geof Gilberts PC Apps website. Your credentials are sent securely and are never saved by this app.</p>
+            <form id="login-form">
+              <label for="username">Owner username</label>
+              <input id="username" name="username" autocomplete="username" required />
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" required />
+              <button id="login-button" class="primary-button" type="submit">Sign in securely <span>→</span></button>
+              <p id="login-error" class="error-message" role="alert" aria-live="polite"></p>
+            </form>
+            <p class="privacy-note">Private connection · Owner credentials stay in memory for this session</p>
+          </div>
+        </section>
+
+        <section id="dashboard-panel" class="dashboard-panel" hidden>
+          <div class="page-heading" id="overview">
+            <div><p class="eyebrow">PRIVATE OWNER DASHBOARD</p><h1>Website overview</h1><p>Real download requests and privacy-conscious website activity, refreshed every 30 seconds.</p></div>
+            <div class="updated-label">Last updated <strong id="updated-at">—</strong></div>
+          </div>
+          <div id="dashboard-error" class="error-banner" role="alert" hidden></div>
+          <div class="metrics-grid">
+            <article class="metric-card"><span class="metric-icon blue">⇩</span><span class="metric-label">Total downloads</span><strong id="metric-total">—</strong><small>Recorded requests</small></article>
+            <article class="metric-card"><span class="metric-icon green">↗</span><span class="metric-label">Downloads today</span><strong id="metric-today">—</strong><small>Since 00:00 UTC</small></article>
+            <article class="metric-card"><span class="metric-icon violet">◷</span><span class="metric-label">This week</span><strong id="metric-week">—</strong><small>UTC calendar week</small></article>
+            <article class="metric-card"><span class="metric-icon amber">▤</span><span class="metric-label">This month</span><strong id="metric-month">—</strong><small>UTC calendar month</small></article>
+            <article class="metric-card"><span class="metric-icon slate">▣</span><span class="metric-label">Published apps</span><strong id="metric-published">—</strong><small id="metric-listings">Published listings</small></article>
+            <article class="metric-card"><span class="metric-icon blue">◉</span><span class="metric-label">Visitors today</span><strong id="metric-visitors">—</strong><small>Approx. sessions · UTC</small></article>
+            <article class="metric-card"><span class="metric-icon green">↗</span><span class="metric-label">Page views today</span><strong id="metric-pageviews-today">—</strong><small>Public pages · UTC</small></article>
+            <article class="metric-card"><span class="metric-icon violet">◷</span><span class="metric-label">Page views · 7 days</span><strong id="metric-pageviews-week">—</strong><small>Recent activity</small></article>
+          </div>
+
+          <div class="content-grid">
+            <section id="downloads" class="panel downloads-panel">
+              <div class="panel-heading"><div><p class="eyebrow">DOWNLOADS</p><h2>Popular applications</h2></div><span class="data-badge"><i></i> Live data</span></div>
+              <div id="popular-apps" class="popular-list"></div>
+            </section>
+            <section class="panel summary-panel">
+              <div class="panel-heading"><div><p class="eyebrow">YOUR CATALOG</p><h2>At a glance</h2></div></div>
+              <div class="summary-row"><span>All listings</span><strong id="summary-listings">—</strong></div>
+              <div class="summary-row"><span>Published</span><strong id="summary-published">—</strong></div>
+              <div class="summary-row"><span>Drafts</span><strong id="summary-drafts">—</strong></div>
+              <div class="summary-footnote">Only published applications are included in the public marketplace.</div>
+            </section>
+          </div>
+
+          <section id="visitors" class="panel visitors-panel">
+            <div class="panel-heading"><div><p class="eyebrow">WEBSITE VISITS</p><h2>Page views over the last seven days</h2></div><span class="data-badge"><i></i> Live data</span></div>
+            <div class="visitors-grid">
+              <div id="daily-page-views" class="daily-page-views" aria-label="Daily page views"></div>
+              <div class="top-pages"><h3>Most visited pages</h3><div id="top-pages-list"></div></div>
+            </div>
+          </section>
+
+          <section id="applications" class="panel applications-panel">
+            <div class="panel-heading"><div><p class="eyebrow">APPLICATIONS</p><h2>Published software</h2></div><span id="application-count" class="count-badge">0 apps</span></div>
+            <div class="table-scroll"><table><thead><tr><th>Application</th><th>Version</th><th>Category</th><th>Download requests</th></tr></thead><tbody id="application-rows"></tbody></table></div>
+            <p id="empty-apps" class="empty-state" hidden>No published applications yet. Publish an app from the owner dashboard to see it here.</p>
+          </section>
+          <p class="data-note">Visitor counts are approximate browser sessions using a random session-storage ID. Page views are aggregated by path without query strings or personal details. Download requests are not confirmed installer completions.</p>
+        </section>
+      </main>
+    </div>
+    <script src="board.js"></script>
+  </body>
+</html>

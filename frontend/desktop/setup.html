@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>Connect to your website · Geof Gilberts</title>
+    <style>
+      :root { color-scheme: light; font-family: "Segoe UI", Arial, sans-serif; color: #17243b; background: #f5f7fb; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 28px; }
+      main { width: min(100%, 520px); padding: 38px; border: 1px solid #e1e7f0; border-radius: 22px; background: #fff; box-shadow: 0 20px 70px #1c315414; }
+      .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; font-size: 15px; font-weight: 700; }
+      .mark { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 13px; color: white; background: #1857ca; font-size: 21px; }
+      .brand small { display: block; margin-top: 3px; color: #6b7890; font-size: 10px; letter-spacing: .12em; }
+      .kicker { margin: 0 0 10px; color: #3970d5; font-size: 11px; font-weight: 700; letter-spacing: .13em; }
+      h1 { margin: 0; font-size: clamp(26px, 5vw, 34px); letter-spacing: -.04em; }
+      .intro { margin: 12px 0 26px; color: #66748c; line-height: 1.65; }
+      label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 650; }
+      input { width: 100%; padding: 13px 14px; border: 1px solid #d5deeb; border-radius: 10px; color: #17243b; background: #fff; font: inherit; outline: none; }
+      input:focus { border-color: #3970d5; box-shadow: 0 0 0 3px #3970d51c; }
+      .hint { margin: 9px 0 20px; color: #7a879a; font-size: 12px; }
+      button { width: 100%; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 13px; border: 0; border-radius: 10px; color: #fff; background: #1857ca; font: inherit; font-weight: 700; cursor: pointer; }
+      button:disabled { opacity: .7; cursor: wait; }
+      .message { min-height: 20px; margin: 12px 0 0; color: #a33838; font-size: 13px; }
+      .security { margin: 20px 0 0; color: #7a879a; font-size: 11px; line-height: 1.6; text-align: center; }
+      @media (max-width: 520px) { main { padding: 26px 22px; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand"><span class="mark">G</span><span>Geof Gilberts<small>ANALYTICAL BOARD</small></span></div>
+      <p class="kicker">PRIVATE OWNER CONNECTION</p>
+      <h1>Connect your website.</h1>
+      <p class="intro">Enter the public HTTPS address for your Geof Gilberts PC Apps website. The Board will connect directly to its secure analytics service.</p>
+      <form id="connection-form">
+        <label for="site-url">Website address</label>
+        <input id="site-url" name="site-url" type="url" placeholder="https://your-domain.com" autocomplete="url" required />
+        <p class="hint">Use the site homepage address; do not include a path such as /owner.</p>
+        <button id="connect-button" type="submit"><span>Connect to website</span><span aria-hidden="true">↗</span></button>
+        <p id="message" class="message" role="alert" aria-live="polite"></p>
+      </form>
+      <p class="security">Your website address is stored in this Windows user account. Owner credentials go directly to your website over HTTPS and stay in memory only for this app session.</p>
+    </main>
+    <script src="setup.js"></script>
+  </body>
+</html>
