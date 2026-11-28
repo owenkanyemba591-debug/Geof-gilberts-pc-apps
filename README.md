@@ -95,7 +95,7 @@ A successful installer build writes to `frontend\release-analytics-ready` and cr
 
 The root `render.yaml` provisions free Render web services for FastAPI and Next.js. The free setup deliberately avoids Render's paid disk and database: Neon Free stores PostgreSQL data, and a private Cloudflare R2 bucket stores installers and media. Before deploying:
 
-1. Create a GitHub repository for this project and push the source. `.gitignore` excludes local databases, uploads, vector data, secrets, and build artifacts.
+1. The source is now pushed to [the Geof Gilberts PC Apps GitHub repository](https://github.com/owenkanyemba591-debug/Geof-gilberts-pc-apps). `.gitignore` excludes local databases, uploads, vector data, secrets, and build artifacts.
 2. Create a Neon Free PostgreSQL project; use its pooled connection string for the API service's `DATABASE_URL` environment variable.
 3. Create a dedicated private Cloudflare R2 bucket and an API token limited to that bucket. Set `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and `R2_BUCKET_NAME` on the API service. Never commit or share these credentials.
 4. In Render, create a Blueprint from the GitHub repository and provide the database, R2, `OWNER_USERNAME`, and `OWNER_PASSWORD_HASH` values when prompted. Generate the owner password hash using **Install and configure**.
@@ -106,7 +106,7 @@ Render Free services sleep after 15 minutes without traffic and can take about a
 
 After deployment, the storefront serves a generated `sitemap.xml` containing the homepage, marketplace, and published application pages. `robots.txt` excludes owner, board, and API routes. Submit `https://<site-host>/sitemap.xml` to a search engine's webmaster console to request indexing; indexing is not guaranteed. Vercel Hobby is not used because its terms restrict use to personal or non-commercial projects, and this storefront is intended as a software distribution business.
 
-**This project is not deployed yet**: there is no GitHub remote or provider account connected in this workspace, so a public site URL is not available. Cloudflare R2 free-tier usage must stay within its quotas to avoid charges; malware scanning and confirmed installer completion are not implemented. Do not send passwords, owner credentials, or provider API keys in chat.
+**The source repository is ready, but the website is not deployed yet**: this workspace is not connected to Render, Neon, or Cloudflare, so there is no public site URL. Cloudflare R2 free-tier usage must stay within its quotas to avoid charges; malware scanning and confirmed installer completion are not implemented. Do not send passwords, owner credentials, or provider API keys in chat.
 
 ---
 
