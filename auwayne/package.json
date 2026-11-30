@@ -1,0 +1,51 @@
+{
+  "name": "au-way-ne",
+  "version": "1.0.0",
+  "description": "The Golden Way to Give Light - Personal Life Operating System",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "npm run build && concurrently -k \"npm:watch:main\" \"npm:watch:preload\" \"npm:watch:renderer\" \"set AUWAYNE_DEV=1&& electron .\"",
+    "watch:main": "esbuild src/main/main.ts --bundle --platform=node --external:electron --external:better-sqlite3 --outfile=dist/main/main.js --watch",
+    "watch:preload": "esbuild src/preload/preload.ts --bundle --platform=node --external:electron --outfile=dist/preload/preload.js --watch",
+    "watch:renderer": "vite --host 127.0.0.1",
+    "build:main": "esbuild src/main/main.ts --bundle --platform=node --external:electron --external:better-sqlite3 --outfile=dist/main/main.js --sourcemap",
+    "build:preload": "esbuild src/preload/preload.ts --bundle --platform=node --external:electron --outfile=dist/preload/preload.js --sourcemap",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:preload && npm run build:renderer",
+    "start": "electron .",
+    "package": "electron-builder"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "lucide-react": "^0.400.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "recharts": "^2.12.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "autoprefixer": "^10.4.0",
+    "concurrently": "^8.2.0",
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0",
+    "esbuild": "^0.20.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.0"
+  },
+  "build": {
+    "appId": "com.auwayne.au-way-ne",
+    "productName": "AU-WAY-Ne",
+    "win": {
+      "target": "nsis"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ]
+  }
+}
