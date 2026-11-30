@@ -1,4 +1,4 @@
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://geof-gilberts-site.onrender.com').replace(/\/+$/, '')
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '')
 const configuredApiServer = process.env.API_SERVER_URL || 'http://localhost:8000'
 const apiServerUrl = configuredApiServer.includes('://') ? configuredApiServer : `https://${configuredApiServer}`
 const apiServerOrigin = new URL(apiServerUrl).origin

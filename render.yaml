@@ -37,25 +37,3 @@ services:
         sync: false
       - key: R2_STORAGE_LIMIT_BYTES
         value: "8589934592"
-
-  - type: web
-    name: geof-gilberts-site
-    runtime: node
-    rootDir: frontend
-    plan: free
-    buildCommand: npm ci && npm run build
-    startCommand: npm start -- --hostname 0.0.0.0 --port $PORT
-    healthCheckPath: /
-    envVars:
-      - key: NEXT_PUBLIC_API_URL
-        value: /api
-      - key: API_SERVER_URL
-        fromService:
-          type: web
-          name: geof-gilberts-api
-          envVarKey: RENDER_EXTERNAL_URL
-      - key: NEXT_PUBLIC_SITE_URL
-        fromService:
-          type: web
-          name: geof-gilberts-site
-          envVarKey: RENDER_EXTERNAL_URL

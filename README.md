@@ -93,20 +93,32 @@ A successful installer build writes to `frontend\release-analytics-ready` and cr
 
 ### Deployment and search indexing
 
-The root `render.yaml` provisions free Render web services for FastAPI and Next.js. The free setup deliberately avoids Render's paid disk and database: Neon Free stores PostgreSQL data, and a private Cloudflare R2 bucket stores installers and media. Before deploying:
+The test deployment uses Cloudflare Workers for the Next.js storefront and a temporary Render Free web service for the FastAPI API. This is for testing only, not a production or always-on setup. Neon Free stores PostgreSQL data, and a private Cloudflare R2 bucket stores installers and media. Before deploying:
 
-1. The source is now pushed to [the Geof Gilberts PC Apps GitHub repository](https://github.com/owenkanyemba591-debug/Geof-gilberts-pc-apps). `.gitignore` excludes local databases, uploads, vector data, secrets, and build artifacts.
+1. The source is in [the Geof Gilberts PC Apps GitHub repository](https://github.com/owenkanyemba591-debug/Geof-gilberts-pc-apps). `.gitignore` excludes local databases, uploads, vector data, secrets, and build artifacts.
 2. Create a Neon Free PostgreSQL project; use its pooled connection string for the API service's `DATABASE_URL` environment variable.
 3. Create a dedicated private Cloudflare R2 bucket and an API token limited to that bucket. Set `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and `R2_BUCKET_NAME` on the API service. Never commit or share these credentials.
-4. In Render, create a Blueprint from the GitHub repository and provide the database, R2, `OWNER_USERNAME`, and `OWNER_PASSWORD_HASH` values when prompted. Generate the owner password hash using **Install and configure**.
+4. Run `npm install` in `frontend` to install the Cloudflare adapter and synchronize `package-lock.json`. Commit and push all deployment changes, including both package files and the API-only `render.yaml`, before connecting the provider dashboards.
+5. In Render, create a Blueprint from the updated repository using root `render.yaml`. Provide `DATABASE_URL`, the R2 values, `OWNER_USERNAME`, and `OWNER_PASSWORD_HASH` in Render's protected service settings. Generate the owner password hash using **Install and configure**.
+6. In Cloudflare, configure the Worker runtime variables `API_SERVER_URL` and `NEXT_PUBLIC_SITE_URL`; these are public URLs, not secrets. For Git-connected builds, set the same values as build environment variables. Deploy the storefront from `frontend`, and sign in with `npx wrangler login` before a local deployment:
 
-The API refuses to start in production unless R2 is fully configured. Installer and media requests use short-lived signed URLs; uploads are capped at 2 GB each and the app limits the dedicated bucket to 8 GiB. R2's current free allowance is 10 GB-month storage, 1 million Class A requests, and 10 million Class B requests, with free egress; usage beyond free allowances can incur charges if billing is enabled. Neon Free also has storage, compute, and transfer quotas—check its current limits before importing data.
+```powershell
+cd frontend
+$env:API_SERVER_URL = 'https://<api-service>.onrender.com'
+$env:NEXT_PUBLIC_SITE_URL = 'https://<worker-name>.<account-subdomain>.workers.dev'
+npx wrangler login
+npm run deploy:cloudflare
+```
 
-Render Free services sleep after 15 minutes without traffic and can take about a minute to wake. They have no persistent local filesystem, which is why the database and application files are stored externally. Render includes limited monthly free compute hours; if the workspace exhausts its allowance, services may be suspended until it resets. This is a free-tier deployment, not an always-on production SLA.
+For Git-connected deployments, set the Workers Build root directory to `frontend`, use `npm install` as the install command, and use `npm run deploy:cloudflare` as the build/deploy command. Keep all database, owner, and R2 credentials in Render's protected settings, not Cloudflare build variables or Git.
 
-After deployment, the storefront serves a generated `sitemap.xml` containing the homepage, marketplace, and published application pages. `robots.txt` excludes owner, board, and API routes. Submit `https://<site-host>/sitemap.xml` to a search engine's webmaster console to request indexing; indexing is not guaranteed. Vercel Hobby is not used because its terms restrict use to personal or non-commercial projects, and this storefront is intended as a software distribution business.
+Installer and media requests use short-lived signed URLs; downloads go directly from R2. The API accepts uploads up to 2 GB and the app limits the dedicated bucket to 8 GiB, but Cloudflare Free limits incoming request bodies to 100 MB, so keep test uploads below that limit. Larger uploads need a direct-to-R2 upload flow. R2's free allowance is 10 GB-month storage, 1 million Class A requests, and 10 million Class B requests, with free egress; usage beyond free allowances can incur charges if billing is enabled. Neon Free also has storage, compute, and transfer quotas—check its current limits before importing data.
 
-**The source repository is ready, but the website is not deployed yet**: this workspace is not connected to Render, Neon, or Cloudflare, so there is no public site URL. Cloudflare R2 free-tier usage must stay within its quotas to avoid charges; malware scanning and confirmed installer completion are not implemented. Do not send passwords, owner credentials, or provider API keys in chat.
+Cloudflare Workers Free allows 100,000 requests per day and 10 ms CPU per request; exceeding free limits can cause requests to fail. Render Free services sleep after 15 minutes without traffic and can take about a minute to wake. They have no persistent local filesystem, which is why the database and application files are stored externally. Render Free is for testing, not production. Do not enable paid resources; R2 over-quota usage can cost money if billing is active.
+
+After deployment, the storefront serves a generated `sitemap.xml` containing the homepage, marketplace, and published application pages. `robots.txt` excludes owner, board, and API routes. Submit `https://<site-host>/sitemap.xml` to a search engine's webmaster console only after the owner confirms the production launch is ready; indexing is not guaranteed.
+
+**The website is not deployed yet**: provider accounts, deployment configuration, and protected secrets still need to be connected, so there is no public site URL. Cloudflare R2 free-tier usage must stay within its quotas to avoid charges; malware scanning and confirmed installer completion are not implemented. Do not send passwords, owner credentials, or provider API keys in chat.
 
 ---
 

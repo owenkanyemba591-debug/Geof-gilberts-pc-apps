@@ -2,7 +2,7 @@ import '../styles/globals.css'
 import '../styles/marketplace.css'
 import AppChrome from '../components/layout/AppChrome'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://geof-gilberts-site.onrender.com'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
 export const metadata = {
   metadataBase: new URL(siteUrl),

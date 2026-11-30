@@ -11,6 +11,8 @@ node_modules/
 frontend/node_modules/
 frontend/.next/
 frontend/.vercel/
+frontend/.open-next/
+frontend/.wrangler/
 frontend/dist-desktop/
 frontend/release-analytics/
 frontend/release-analytics-ready/
